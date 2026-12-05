@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #F7F4EE;
+  --surface: #FFFFFF;
+  --surface-subtle: #EFEAE0;
+  --ink: #181614;
+  --muted: #57524B;
+  --accent: #C23B22;
+  --accent-hover: #A8311B;
+  --accent-text: #B8351C;
+  --border-strong: #8C857B;
+  --divider: #DDD6CA;
+  --danger: #B42318;
+  --danger-bg: #FEECEB;
+  --success: #166534;
+  --success-bg: #EAF6EE;
+  --shadow-elev: 0 8px 24px rgba(24, 22, 20, 0.08);
+
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #141311;
+  --surface: #1E1C19;
+  --surface-subtle: #282521;
+  --ink: #F3EFE8;
+  --muted: #B5AEA4;
+  --accent: #C84027;
+  --accent-hover: #D94B30;
+  --accent-text: #F26B52;
+  --border-strong: #756F66;
+  --divider: #302C27;
+  --danger: #F97066;
+  --danger-bg: #3A1D1B;
+  --success: #6CE9A6;
+  --success-bg: #183024;
+  --shadow-elev: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    color: var(--ink);
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--bg);
+    color: var(--ink);
+    overflow-x: clip;
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  label[for],
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 2px;
+  }
+}
+
+.font-mono-meta {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.safe-pb {
+  padding-bottom: max(0.875rem, env(safe-area-inset-bottom));
+}
+
+.safe-pt {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-transition {
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease, opacity 150ms ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-transition {
+    transition: none;
+  }
+}
